@@ -11,3 +11,20 @@ if(!num)return res.json({error:'Enter number'});
 let dir='/tmp/s-'+num+'-'+Date.now();
 let {state,saveCreds}=await useMultiFileAuthState(dir);
 let {version
+}=await fetchLatestBaileysVersion();
+let sock=makeWASocket({version,auth:state,logger:pino({level:'silent'}),browser:Browsers.ubuntu('Chrome')});
+sock.ev.on('creds.update',saveCreds);
+sock.ev.on('connection.update',async({connection})=>{
+if(connection==='open'){
+await new Promise(r=>setTimeout(r,3000));
+let creds=fs.readFileSync(dir+'/creds.json');
+await sock.sendMessage(num+'@s.whatsapp.net',{text:'THADEO_XMD;;;'+Buffer.from(creds).toString('base64')});
+}
+});
+await new Promise(r=>setTimeout(r,3000));
+let code=await sock.requestPairingCode(num);
+res.json({code});
+}catch(e){res.json({error:e.message})}
+});
+app.listen(process.env.PORT||3000);
+module.exports=app;
