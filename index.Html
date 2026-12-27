@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>THADEO XMD PAIR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+.box{max-width:430px;margin:30px auto;padding:25px;background:rgba(0,20,0,.85);border:2px solid #0f0;border-radius:25px;box-shadow:0 0 35px #0f0}
+.logo{font-size:75px;animation:b 1.5s infinite alternate}@keyframes b{to{transform:scale(1.15) rotate(8deg)}}
+h1{color:#0f0;text-shadow:0 0 20px #0f0;margin:5px}.sub{color:#adf}
+input{width:100%;padding:16px;font-size:19px;border-radius:14px;border:2px solid #0f0;background:#111;color:#fff;text-align:center}
+button,a.btn{display:block;width:100%;padding:15px;margin:12px 0;font-size:18px;font-weight:bold;border-radius:14px;border:0;background:#0f0;color:#000;text-decoration:none;cursor:pointer}
+a.alt{background:#111;color:#0f0;border:2px solid #0f0}
+#code{font-size:36px;letter-spacing:4px;color:#0f0;font-weight:bold;margin:20px;min-height:45px}
+.spin{display:none;width:45px;height:45px;border:6px solid #333;border-top-color:#0f0;border-radius:50%;margin:15px auto;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+ol{text-align:left;line-height:1.8;color:#ddd}footer{color:#888;padding:20px}
+</style></head><body><canvas id="p"></canvas>
+<div class="box"><div class="logo">🍀</div><h1>THADEO XMD</h1><p class="sub">⚡ Fast • Secure • Pair Code ⚡</p><input id="n" placeholder="2557xxxxxxxx" type="tel">
+<button onclick="g()">🔑 GET PAIR CODE</button>
+<div class="spin" id="sp"></div><div id="code"></div>
+<button id="cp" onclick="copy()" style="display:none">📋 COPY CODE</button>
+<h3>📖 How To Link</h3>
+<ol><li>Enter number with country code</li><li>Tap GET PAIR CODE</li><li>WhatsApp → Linked Devices</li><li>Link with phone number</li><li>Enter code, session will be sent ✅</li></ol>
+<a class="btn alt" href="https://whatsapp.com/channel/0029VbEpnj53rZZa13wyqI2E">📢 JOIN CHANNEL</a>
+<a class="btn alt" href="https://chat.whatsapp.com/Kw4REQIGV60B5ZvX4VcrCa">👥 JOIN GROUP</a>
+<a class="btn alt" href="https://wa.me/255638784829?text=Hello%20THADEO%20XMD">👑 OWNER</a>
+</div><footer>© THADEO XMD • Made by Thadeo 🍀</footer><script>
+let cv=p,x=cv.getContext('2d'),a=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;
+for(let i=0;i<70;i++)a.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*3+1});
+setInterval(()=>{x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#0f0';a.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.s,0,7);x.fill();o.y-=o.s;if(o.y<0)o.y=cv.height})},40);
+async function g(){sp.style.display='block';code.innerText='';cp.style.display='none';
+try{let r=await fetch('/pair?num='+n.value),d=await r.json();code.innerText=d.code||d.error;if(d.code)cp.style.display='block'}catch(e){code.innerText='Error, retry'}
+sp.style.display='none'}
+function copy(){navigator.clipboard.writeText(code.innerText);cp.innerText='✅ COPIED!'}
+</script></body></html>
