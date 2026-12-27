@@ -12,7 +12,7 @@ let dir='/tmp/s-'+num+'-'+Date.now();
 let {state,saveCreds}=await useMultiFileAuthState(dir);
 let {version
 }=await fetchLatestBaileysVersion();
-let sock=makeWASocket({version,auth:state,logger:pino({level:'silent'}),browser:Browsers.ubuntu('Chrome')});
+let sock=makeWASocket({version,browser:['Ubuntu','Chrome','20.0.04'],,auth:state,logger:pino({level:'silent'}),browser:Browsers.ubuntu('Chrome')});
 sock.ev.on('creds.update',saveCreds);
 sock.ev.on('connection.update',async({connection})=>{
 if(connection==='open'){
