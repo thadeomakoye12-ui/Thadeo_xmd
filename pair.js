@@ -5,7 +5,7 @@ app.get('/',(req,res)=>res.send(`<meta name=viewport content="width=device-width
 app.post('/pair',async(req,res)=>{
  let num=req.body.number.replace(/[^0-9]/g,'');
  try{
-  const {state,saveCreds}=await useMultiFileAuthState('sessions/'+num);
+  const {state,saveCreds}=await useMultiFileAuthState(''/tmp/sessions/'+num);
   const sock=makeWASocket({auth:state,printQRInTerminal:false});
   sock.ev.on('creds.update',saveCreds);
   sock.ev.on('connection.update',u=>{if(u.connection==='open')console.log('PAIRED',num)});
